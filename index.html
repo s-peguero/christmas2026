@@ -105,9 +105,16 @@ button,.btn,.way,.new>*,.new svg,.pic,.arrows svg{transition:background-color .1
 <dialog id="ask"><h3 id="askT"></h3><div class="row"><button class="btn go" id="askNo"></button><button class="btn bad" id="askYes"></button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
-// To share recipes between her devices, paste your Firebase settings between the { }.
-// Leave it as null and recipes are saved on the one device she uses.
-const FIREBASE = null;
+// The online database that keeps her recipes. These settings are an address, not a password:
+// the Firestore rules only let in people who have the private link with the book code.
+const FIREBASE = {
+  apiKey: "AIzaSyDlUh9yxXg0vlPnf5OXsybPejHQKRIWym4",
+  authDomain: "recipe-book-11e33.firebaseapp.com",
+  projectId: "recipe-book-11e33",
+  storageBucket: "recipe-book-11e33.firebasestorage.app",
+  messagingSenderId: "1013100595453",
+  appId: "1:1013100595453:web:67d24eba400ca84c341694"
+};
 </script>
 <script>
 // Reading and scaling amounts such as "1 1/2", "½" or "2-3".
