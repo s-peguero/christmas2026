@@ -43,15 +43,16 @@ header{border-top:14px solid var(--pink)}
 <style>
 .about{background:var(--tint);padding:36px 0 40px;text-align:center}.about .t{padding:0 max(5vw,20px)}
 .about h2{font:400 clamp(44px,7vw,60px)/1 Allura,cursive;color:var(--rose);margin-bottom:12px}.about .t p{font-family:'Yeseva One',Georgia,serif;font-size:clamp(23px,3.4vw,30px);line-height:1.35}.about .t p+p{font:400 16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--soft);margin-top:10px}
-.strip{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 0 24px;margin:0;list-style:none;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
-.strip li{flex:none;scroll-snap-align:center;background:#fff;padding:10px 10px 38px;box-shadow:0 3px 14px #7a3b4633}.strip li:nth-child(odd){transform:rotate(-1.6deg)}.strip li:nth-child(even){transform:rotate(1.3deg)}
-.strip li:first-child{margin-left:auto}.strip li:last-child{margin-right:auto}.strip::before,.strip::after{content:"";flex:none;width:max(0px,5vw - 10px)}
-.strip img{display:block;height:clamp(262px,36vw,410px);width:auto;max-width:78vw;object-fit:cover}
+.show{position:relative;width:min(86vw,500px);margin:28px auto 26px;padding:12px 12px 48px;background:#fff;box-shadow:0 4px 18px #7a3b4633;transform:rotate(-1.4deg)}
+.stage{position:relative;aspect-ratio:1;overflow:hidden;background:var(--band);touch-action:pan-y}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}.slide.on{opacity:1}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.slide .fill{filter:blur(22px) brightness(1.08);transform:scale(1.2)}.slide.wide .main{object-fit:contain}
+.slide.on .main{animation:drift 8s ease-out both}@keyframes drift{from{transform:scale(1)}to{transform:scale(1.05)}}
 .arrows{display:flex;justify-content:center;gap:14px}.arrows button{width:54px;height:54px;border:0;border-radius:50%;background:#fff;color:var(--rose);display:grid;place-items:center}.arrows svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <section class="about" id="about" hidden><div class="t"><h2>About this book</h2><p>A safe place for my mom's recipes to live forever.</p><p>Made with love, Christmas 2026</p></div>
-<ul class="strip" id="strip" tabindex="0" aria-label="Family photos"></ul>
-<div class="arrows" id="arrows"><button data-slide="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-slide="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
+<div class="show"><div class="stage" id="stage" role="group" aria-label="Family photos"></div></div>
+<div class="arrows" id="arrows"><button data-slide="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="play" data-slide="0" aria-label="Pause photos"><svg viewBox="0 0 24 24"><path id="playP" d="M9 6v12M15 6v12"/></svg></button><button data-slide="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
 <div class="band"><div class="new" id="new"></div></div></div>
 <div class="bar" id="bar" hidden><button class="btn" id="back">Back to all recipes</button></div>
 </header>
@@ -181,23 +182,31 @@ async function getPage(u){
   return null;
 }
 // Photos in the About section. These files sit next to index.html, so anyone with the link can see them.
-const PHOTOS=[['about.jpg','Me and my mom biting into powdered sugar pastries'],['photo-2.jpg','Mom holding a cake that says Felicidades Samantha'],['photo-3.jpg','Mom holding up a big meringue'],['photo-4.jpg','Mom cutting into a pizza']];
+const PHOTOS=[['about.jpg','Me and my mom biting into powdered sugar pastries'],['photo-2.jpg','Mom holding a cake that says Felicidades Samantha'],['photo-5.jpg','Mom at a restaurant table with two women, arms around each other'],['photo-3.jpg','Mom holding up a big meringue','50% 12%'],['photo-6.jpg','The family around a table grill'],['photo-4.jpg','Mom cutting into a pizza','50% 4%']];
 // Family photos added from the Menu stay on this device only.
 const album=(mode,f)=>new Promise((y,n)=>{const r=indexedDB.open('recipe-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{autoIncrement:true});r.onerror=()=>n(r.error);r.onsuccess=()=>{const t=r.result.transaction('p',mode),q=f(t.objectStore('p'));t.oncomplete=()=>{r.result.close();y(q.result)};t.onerror=t.onabort=()=>n(t.error)}});
+let at=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,tick=0;
+const slides=()=>[...document.querySelectorAll('.slide')];
 async function drawStrip(){
   let own=[];try{own=await album('readonly',s=>s.getAll())}catch{}
-  const ul=document.getElementById('strip');ul.replaceChildren(...[...PHOTOS,...own.map(u=>[u,'Family photo'])].map(([src,alt])=>{const li=document.createElement('li'),im=new Image();im.alt=alt;im.onerror=()=>{li.remove();arrows()};im.onload=arrows;im.src=src;li.append(im);return li}));
+  at=0;
+  document.getElementById('stage').replaceChildren(...[...PHOTOS,...own.map(u=>[u,'Family photo'])].map(([src,alt,pos])=>{
+    const d=document.createElement('div'),back=new Image(),im=new Image();d.className='slide';back.className='fill';back.alt='';im.className='main';im.alt=alt;if(pos)im.style.objectPosition=pos;
+    im.onerror=()=>{d.remove();turn(0)};im.onload=()=>d.classList.toggle('wide',im.naturalWidth/im.naturalHeight>1.25);
+    back.src=im.src=src;d.append(back,im);return d}));
+  turn(0);
 }
-const arrows=()=>{const u=document.getElementById('strip');document.getElementById('arrows').hidden=u.scrollWidth<=u.clientWidth+4};
+// Fades to another photo, then waits before the next one.
+function turn(step){
+  const L=slides(),n=L.length;clearTimeout(tick);document.getElementById('arrows').hidden=n<2;if(!n)return;
+  at=(at+step+n)%n;L.forEach((x,i)=>{x.classList.toggle('on',i===at);x.setAttribute('aria-hidden',i!==at)});
+  if(playing&&n>1)tick=setTimeout(()=>turn(document.hidden||document.getElementById('hero').hidden?0:1),4500);
+}
 function slide(d){
-  const u=document.getElementById('strip'),L=[...u.children],mid=x=>{const b=x.getBoundingClientRect();return b.left+b.width/2},c=mid(u);
-  let i=L.reduce((m,x,k)=>Math.abs(mid(x)-c)<Math.abs(mid(L[m])-c)?k:m,0);
-  const end=u.scrollLeft+u.clientWidth>=u.scrollWidth-4,start=u.scrollLeft<=4;
-  i=d>0&&end?0:d<0&&start?L.length-1:Math.min(L.length-1,Math.max(0,i+d));
-  // Skip photos that are already as far as they can scroll.
-  while(i>0&&i<L.length-1&&Math.sign(mid(L[i])-c)!==d&&!(d>0&&end)&&!(d<0&&start))i+=d;
-  u.scrollTo({left:u.scrollLeft+mid(L[i])-c,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  if(d)return turn(d);
+  playing=!playing;document.getElementById('play').setAttribute('aria-label',playing?'Pause photos':'Play photos');showPlay();turn(playing?1:0);
 }
+const showPlay=()=>document.getElementById('playP').setAttribute('d',playing?'M9 6v12M15 6v12':'M9 5l10 7-10 7z');
 // Reads photos with Google's Gemini. The key is typed in on each device and never saved in this file.
 const READKEY='recipe-reader-key';
 const readerKey=()=>{try{return localStorage.getItem(READKEY)||''}catch{return''}};
@@ -416,7 +425,7 @@ const acts={backup,
 document.addEventListener('click',e=>{const w=e.target.closest('[data-new]');
   if(w&&e.target.id!=='homeIn'){const k=w.dataset.new;if(draft){e.preventDefault();return ask('You have an unfinished recipe. Start a new one instead?','Keep the unfinished one','Start new',()=>{drop();draw();startNew(k)})}if(k!=='photo')startNew(k);return}
   const b=e.target.closest('button');if(!b)return;const s=b.dataset;
-  if(s.slide)return slide(+s.slide);
+  if('slide' in s)return slide(+s.slide);
   if('go' in s){if(s.go==='add'){job=null;words='';wordsCard=null;problem='';if(draft)return ask('You have an unfinished recipe. Start a new one instead?','Keep the unfinished one','Start new',()=>{drop();go('add')})}go(s.go)}
   else if('cat' in s){cat=s.cat;drawList()}else if('job' in s){job=s.job;words='';wordsCard=null;problem='';drawAdd();app.querySelector('.in')?.focus()}
   else if('times' in s){times=+s.times;drawRecipe(shown)}else if(s.act)acts[s.act](b)});
@@ -430,7 +439,8 @@ document.addEventListener('change',async e=>{const t=e.target;
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='readF')saveReader();if(e.target.id==='editF')save();if(e.target.id==='linkF')fromLink($('url').value.trim());if(e.target.id==='wordsF')fromWords($('words').value)});
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
 
-drawStrip();addEventListener('resize',arrows);
+showPlay();if(!playing)$('play').setAttribute('aria-label','Play photos');drawStrip();
+{let x0=null;const st=$('stage');st.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});st.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)turn(d<0?1:-1)},{passive:true})}
 // iPhones only show pressed colors when the page listens for touches.
 document.addEventListener('touchstart',()=>{},{passive:true});
 const hot=window.claude?.hot,start=d=>{if(d?.draft)draft=d.draft;draw()};
