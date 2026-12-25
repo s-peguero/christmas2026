@@ -168,7 +168,7 @@ async function firebaseStore(config,book){
   const at=id=>F.doc(db,'books',book,'recipes',id);
   // Without internet, Firebase keeps the change and sends it later, so don't wait forever.
   const soon=p=>Promise.race([p,new Promise(y=>setTimeout(y,5000))]);
-  return{kind:'cloud',sub:(f,bad)=>F.onSnapshot(F.collection(db,'books',book,'recipes'),s=>f(s.docs.map(d=>({...d.data(),id:d.id})),s.metadata.fromCache),bad),set:r=>soon(F.setDoc(at(r.id),r)),del:id=>soon(F.deleteDoc(at(id)))};
+  return{kind:'cloud',sub:(f,bad)=>F.onSnapshot(F.collection(db,'books',book,'recipes'),{includeMetadataChanges:true},s=>f(s.docs.map(d=>({...d.data(),id:d.id})),s.metadata.fromCache),bad),set:r=>soon(F.setDoc(at(r.id),r)),del:id=>soon(F.deleteDoc(at(id)))};
 }
 function claudeStore(db){
   return{kind:'claude',sub:(f,bad)=>db.collection('recipes').onSnapshot(s=>f(s.docs.map(d=>({...d.data(),id:d.id}))),bad),set:r=>db.doc('recipes/'+r.id).set(r),del:id=>db.doc('recipes/'+id).delete()};
@@ -461,7 +461,8 @@ const refresh=()=>{const r=route();if(!r)drawHome();else if(r.startsWith('r-'))d
 (async()=>{
   const off=m=>{clearTimeout(slow);offMsg=m;state='off';refresh()};
   const slow=setTimeout(()=>{if(state==='loading')off('Check your internet, then open this page again.')},12000);
-  const got=list=>{clearTimeout(slow);state='on';recipes=[...list].sort(byName);refresh()};
+  let last='';
+  const got=list=>{clearTimeout(slow);const next=[...list].sort(byName),key=JSON.stringify(next);if(state==='on'&&key===last)return;last=key;state='on';recipes=next;refresh()};
   if(window.claude?.use){
     const use=async n=>{try{return await claude.use(n)??null}catch{return null}};
     use('assets').then(a=>assets=a);use('sample').then(s=>sample=s);
