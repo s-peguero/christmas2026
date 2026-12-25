@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mom's recipe book</title>
+<title>Recipe book</title>
 <meta name="claude:search" content="A family recipe book app with large, simple buttons. Add a recipe from a photo of a card, a web link, pasted or spoken words, or by typing, then change ingredient amounts, search, mark favorites and scale servings. White boutique style with blush pink bands, script lettering and thin pink line icons. Also called a recipe box, digital cookbook or recipe keeper.">
-<meta name="apple-mobile-web-app-title" content="Recipes"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Recipe Book"><meta name="robots" content="noindex">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Plus+Jakarta+Sans:wght@400;600;700&family=Yeseva+One&display=swap">
 <style>
@@ -24,6 +24,7 @@ main{max-width:1040px;margin:auto;padding:28px max(5vw,20px) 90px}
 <style>
 header{border-top:14px solid var(--pink)}
 .logo{text-align:center;padding:26px 20px 24px}.logo h1{font-size:clamp(30px,6vw,44px);text-transform:uppercase;letter-spacing:.05em;line-height:1}
+#hero{position:relative}.menu{position:absolute;top:10px;right:max(12px,env(safe-area-inset-right));display:flex;align-items:center;gap:6px;min-height:48px;padding:8px 10px;border:0;background:none;color:var(--soft);font-weight:600;font-size:16px}.menu svg{width:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .logo img{display:block;margin:0 auto 14px}
 .logo span{display:block;font:400 1.35em/.8 Allura,cursive;text-transform:none;letter-spacing:0;color:var(--rose);margin-bottom:.1em}
 .share{float:right;margin:10px 16px}
@@ -41,7 +42,7 @@ header{border-top:14px solid var(--pink)}
 .bar{max-width:1040px;margin:auto;padding:16px max(5vw,20px) 0}.bar .btn{background:none;color:var(--rose);padding:0}
 </style>
 <header>
-<div id="hero"><claude-share class="share"></claude-share><div class="logo"><img src="data:image/png;base64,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" alt="" width="84" height="84"><h1><span>Mom's</span> Recipe Book</h1></div>
+<div id="hero"><claude-share class="share"></claude-share><button class="menu" id="menuB" data-go="menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><div class="logo"><img src="data:image/png;base64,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" alt="" width="84" height="84"><h1><span>Recipe</span> Book</h1></div>
 <div class="feat" id="feat" hidden></div>
 <div class="band"><div class="new" id="new"></div></div></div>
 <div class="bar" id="bar" hidden><button class="btn" id="back">Back to all recipes</button></div>
@@ -76,12 +77,23 @@ label.f{display:block;font-weight:600}label.f .in{font-weight:500;margin-top:6px
 .ir{display:grid;grid-template-columns:96px 120px minmax(0,1fr) 44px;gap:8px;margin-top:10px}.ir .x{padding:0;width:44px;background:none;color:var(--soft)}.ir small{grid-column:1/-1;color:var(--soft);font-size:15px}.ir small button{border:0;background:none;color:var(--rose);text-decoration:underline;font-weight:600;min-height:44px}
 @media(max-width:560px){.ir{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px;padding-bottom:14px;border-bottom:1px solid var(--hair)}.ir .nm{grid-column:1/-1;grid-row:2}}
 .save{position:sticky;bottom:0;background:var(--bg);padding:14px 0;border-top:1px solid var(--hair)}.save .go{flex:1 1 180px}
-.foot{margin-top:60px;border-top:1px solid var(--hair);padding-top:20px;font-size:16px}.foot p{margin-bottom:12px;color:var(--soft)}
 dialog{border:0;border-radius:10px;padding:26px;max-width:min(420px,92vw);background:#fff;color:var(--ink)}dialog::backdrop{background:#3f393b66}dialog .row{margin-top:20px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 22px;border-radius:99px;font-weight:600;width:max-content;max-width:92vw;z-index:9}#toast button{border:0;background:none;color:inherit;text-decoration:underline;font-weight:700;min-height:44px;padding:0 10px}
 .spin{width:72px;margin:0 0 12px;animation:b .9s ease-in-out infinite alternate}@keyframes b{to{transform:translateY(-8px)}}
 </style>
 <main id="app"><p>Opening your recipes...</p></main>
+<style>
+.about{background:var(--band);padding:52px 0 60px;text-align:center}.about .t{padding:0 max(5vw,20px)}
+.about h2{font:400 clamp(44px,7vw,60px)/1 Allura,cursive;color:var(--rose);margin-bottom:12px}.about .t p{font-family:'Yeseva One',Georgia,serif;font-size:clamp(23px,3.4vw,30px);line-height:1.35}.about .t p+p{font:400 16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--soft);margin-top:10px}
+.strip{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 0 30px;margin:0;list-style:none;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip li{flex:none;scroll-snap-align:center;background:#fff;padding:10px 10px 38px;box-shadow:0 3px 14px #7a3b4633}.strip li:nth-child(odd){transform:rotate(-1.6deg)}.strip li:nth-child(even){transform:rotate(1.3deg)}
+.strip li:first-child{margin-left:auto}.strip li:last-child{margin-right:auto}.strip::before,.strip::after{content:"";flex:none;width:max(0px,5vw - 10px)}
+.strip img{display:block;height:clamp(262px,36vw,410px);width:auto;max-width:78vw;object-fit:cover}
+.arrows{display:flex;justify-content:center;gap:14px}.arrows button{width:54px;height:54px;border:0;border-radius:50%;background:#fff;color:var(--rose);display:grid;place-items:center}.arrows svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<section class="about" id="about" hidden><div class="t"><h2>About this book</h2><p>A safe place for my mom's recipes to live forever.</p><p>Made with love, Christmas 2026</p></div>
+<ul class="strip" id="strip" tabindex="0" aria-label="Family photos"></ul>
+<div class="arrows" id="arrows"><button data-slide="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button data-slide="1" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
 <dialog id="ask"><h3 id="askT"></h3><div class="row"><button class="btn go" id="askNo"></button><button class="btn bad" id="askYes"></button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -161,6 +173,24 @@ async function getPage(u){
   }
   return null;
 }
+// Photos in the About section. These files sit next to index.html, so anyone with the link can see them.
+const PHOTOS=[['about.jpg','Me and my mom biting into powdered sugar pastries'],['photo-2.jpg','Mom holding a cake that says Felicidades Samantha'],['photo-3.jpg','Mom holding up a big meringue'],['photo-4.jpg','Mom cutting into a pizza']];
+// Family photos added from the Menu stay on this device only.
+const album=(mode,f)=>new Promise((y,n)=>{const r=indexedDB.open('recipe-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{autoIncrement:true});r.onerror=()=>n(r.error);r.onsuccess=()=>{const t=r.result.transaction('p',mode),q=f(t.objectStore('p'));t.oncomplete=()=>{r.result.close();y(q.result)};t.onerror=t.onabort=()=>n(t.error)}});
+async function drawStrip(){
+  let own=[];try{own=await album('readonly',s=>s.getAll())}catch{}
+  const ul=document.getElementById('strip');ul.replaceChildren(...[...PHOTOS,...own.map(u=>[u,'Family photo'])].map(([src,alt])=>{const li=document.createElement('li'),im=new Image();im.alt=alt;im.onerror=()=>{li.remove();arrows()};im.onload=arrows;im.src=src;li.append(im);return li}));
+}
+const arrows=()=>{const u=document.getElementById('strip');document.getElementById('arrows').hidden=u.scrollWidth<=u.clientWidth+4};
+function slide(d){
+  const u=document.getElementById('strip'),L=[...u.children],mid=x=>{const b=x.getBoundingClientRect();return b.left+b.width/2},c=mid(u);
+  let i=L.reduce((m,x,k)=>Math.abs(mid(x)-c)<Math.abs(mid(L[m])-c)?k:m,0);
+  const end=u.scrollLeft+u.clientWidth>=u.scrollWidth-4,start=u.scrollLeft<=4;
+  i=d>0&&end?0:d<0&&start?L.length-1:Math.min(L.length-1,Math.max(0,i+d));
+  // Skip photos that are already as far as they can scroll.
+  while(i>0&&i<L.length-1&&Math.sign(mid(L[i])-c)!==d&&!(d>0&&end)&&!(d<0&&start))i+=d;
+  u.scrollTo({left:u.scrollLeft+mid(L[i])-c,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
 // Reads photos with Google's Gemini. The key is typed in on each device and never saved in this file.
 const READKEY='recipe-reader-key';
 const readerKey=()=>{try{return localStorage.getItem(READKEY)||''}catch{return''}};
@@ -217,16 +247,16 @@ let tt;function toast(m,label,fn){const t=$('toast');t.textContent=m;if(label){c
 function ask(title,no,yes,fn){$('askT').textContent=title;$('askNo').textContent=no;$('askYes').textContent=yes;$('askNo').onclick=()=>$('ask').close();$('askYes').onclick=()=>{$('ask').close();fn()};$('ask').showModal()}
 
 function draw(){
-  const r=route(),home=!r;$('hero').hidden=!home;$('bar').hidden=home;
-  if(home)drawHome();else if(r==='add')drawAdd();else if(r==='reader')drawReader();else if(r==='edit')draft?drawEdit():go('');else if(r.startsWith('r-'))drawRecipe(r.slice(2));else go('');
+  const r=route(),home=!r;$('hero').hidden=!home;$('bar').hidden=home;$('about').hidden=!home;
+  if(home)drawHome();else if(r==='add')drawAdd();else if(r==='reader')drawReader();else if(r==='menu')drawMenu();else if(r==='edit')draft?drawEdit():go('');else if(r.startsWith('r-'))drawRecipe(r.slice(2));else go('');
 }
 function drawHome(){
-  if(!$('list')){app.innerHTML=`<div id="notice"></div><div id="tools"><input id="find" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients"><div class="row chips" id="chips"></div></div><div id="list"></div><div class="foot" id="foot" hidden><p>Keep a spare copy of every recipe, or bring one in from another device.</p><div class="row"><button class="btn" id="saveBk" data-act="backup">Save a copy</button><label class="btn" style="cursor:pointer">Bring in a copy<input class="file" id="backIn" type="file" accept=".json,application/json"></label><button class="btn" data-go="reader">Photo reading</button></div></div>`;$('find').value=q;$('find').oninput=e=>{q=e.target.value;drawList()}}
+  if(!$('list')){app.innerHTML=`<div id="notice"></div><div id="tools"><input id="find" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes or ingredients"><div class="row chips" id="chips"></div></div><div id="list"></div>`;$('find').value=q;$('find').oninput=e=>{q=e.target.value;drawList()}}
   $('notice').innerHTML=(state==='off'?`<div class="note"><b>Recipes can't be saved right now.</b><p>${esc(offMsg)}</p></div>`:'')+(draft?`<div class="note"><b>You have an unfinished recipe${draft.title?': '+esc(draft.title):''}</b><div class="row"><button class="btn go" data-go="edit">Keep working on it</button><button class="btn" data-act="toss">Throw it away</button></div></div>`:'');
   const F=recipes.filter(r=>blob(r.photo)).sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,2);
   $('feat').hidden=!F.length;$('feat').innerHTML=F.map(r=>`<button data-go="r-${esc(r.id)}"><img src="${blob(r.photo)}" alt=""><span>${esc(r.title)}</span></button>`).join('');
   drawList();
-  $('foot').hidden=!db||db.kind==='claude';$('saveBk').hidden=!recipes.length;
+  $('menuB').hidden=!db||db.kind==='claude';
 }
 function drawList(){
   $('tools').hidden=!recipes.length;
@@ -239,6 +269,16 @@ const ic={cam:'<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.
 const face=(i,b,s)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]}</svg><span><b>${b}</b><span>${s}</span></span>`;
 $('new').innerHTML=`<label data-new="photo">${face('cam','Use a photo','Recipe card or cookbook')}<input class="file" id="homeIn" type="file" accept="image/*"></label><button data-new="link">${face('link','Paste a link','From a recipe website')}</button><button data-new="words">${face('mic','Say it','Talk, or paste words')}</button><button data-new="type">${face('pen','Type it in','Fill in the boxes')}</button>`;
 function startNew(k){problem='';words='';wordsCard=null;if(k==='type')return acts.type();if(k==='photo')return $('homeIn').click();job=k;go('add')}
+function drawMenu(){
+  app.innerHTML=`<h2>Menu</h2><div class="ways" style="grid-template-columns:minmax(0,1fr);max-width:620px"><button class="way" data-act="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span><b>Back up my recipes</b><span>Saves every recipe in one file, in case this device is lost</span></span></button><label class="way"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg><span><b>Restore from a backup</b><span>Adds recipes from a backup file</span></span><input class="file" id="backIn" type="file" accept=".json,application/json"></label><button class="way" data-go="reader"><svg viewBox="0 0 24 24" aria-hidden="true">${ic.cam}</svg><span><b>Photo reading</b><span>${readerKey()?'On for this device':'Off. Set it up to read handwritten cards'}</span></span></button><label class="way"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 14 3 11 3 8c0-5 6-6 9-2 3-4 9-3 9 2 0 3-2 6-9 12z"/></svg><span><b>Add family photos</b><span>Shows them in the About section, on this device only</span></span><input class="file" id="famIn" type="file" accept="image/*" multiple></label></div><p id="famOff" style="margin-top:18px" hidden><button class="btn bad" data-act="famClear">Remove the photos I added</button></p>`;
+  album('readonly',s=>s.count()).then(n=>{if($('famOff'))$('famOff').hidden=!n}).catch(()=>{});
+}
+async function addFamily(files){
+  let n=0;toast('Adding photos...');
+  for(const f of files){try{const u=await inline(f);await album('readwrite',s=>s.add(u));n++}catch{}}
+  await drawStrip();if(n){go('');$('about').scrollIntoView()}
+  toast(n===files.length?`Added ${n} ${n===1?'photo':'photos'}`:`Added ${n}. ${files.length-n} didn't open.`);
+}
 function drawReader(){
   const on=!!readerKey();
   app.innerHTML=`<form id="readF" class="stack" style="max-width:620px"><h2>Photo reading</h2><p>${on?'Handwriting reading is on for this device.':'Paste a free Gemini key from Google AI Studio so this device can read handwritten recipe cards.'}</p><input class="in" id="gkey" type="password" autocomplete="off" placeholder="${on?'Paste a new key to change it':'Paste the key'}" aria-label="Gemini key" required><p style="color:var(--soft)">The key stays on this device. Recipe photos are sent to Google to be read.</p><p id="readMsg" role="status"></p><div class="row"><button class="btn go">Turn on</button>${on?'<button type="button" class="btn" data-act="readerOff">Turn off</button>':''}</div></form>`;
@@ -344,16 +384,18 @@ const byName=(a,b)=>String(a.title).localeCompare(String(b.title));
 const drop=()=>{draft=null;dish=card=null;problem='';keep()};
 const cur=()=>recipes.find(r=>r.id===route().slice(2));
 async function backup(){
-  const f=new File([JSON.stringify({recipeBook:1,recipes})],'moms-recipes.json',{type:'application/json'});
+  if(!recipes.length)return toast('There are no recipes to back up yet');
+  const f=new File([JSON.stringify({recipeBook:1,recipes})],'recipe-backup.json',{type:'application/json'});
   try{if(/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1&&navigator.canShare?.({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);toast('Copy saved to your downloads');
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);toast('Backup saved to your downloads');
 }
 async function bringIn(f){
   try{const j=JSON.parse(await f.text());if(!Array.isArray(j.recipes))throw 0;let n=0;
     for(const x of j.recipes){if(!/^[a-z0-9]{6,40}$/.test(x?.id||'')||recipes.some(r=>r.id===x.id))continue;const b=blank(x);delete b.isNew;await db.set({...b,title:b.title||'Untitled',steps:b.steps.split('\n').filter(Boolean)});n++}
-    toast(n?`Added ${n} ${n===1?'recipe':'recipes'}`:'You already have all of those')}catch{toast("That file didn't work. Pick the one named moms-recipes.")}
+    if(n)go('');toast(n?`Added ${n} ${n===1?'recipe':'recipes'}`:'You already have all of those')}catch{toast("That file didn't work. Pick the one named recipe-backup.")}
 }
 const acts={backup,
+  famClear(){ask('Remove the photos you added?','Keep them','Remove',async()=>{try{await album('readwrite',s=>s.clear());await drawStrip();drawMenu();toast('Photos removed')}catch{toast("That didn't work. Try again.")}})},
   readerOff(){try{localStorage.removeItem(READKEY)}catch{}drawReader();toast('Handwriting reading is off')},
   toss(){ask('Throw away this unfinished recipe?','Keep it','Throw away',()=>{drop();draw()})},
   stop(){ctl?.abort();ctl=null;busy='';drawAdd()},
@@ -369,6 +411,7 @@ const acts={backup,
 document.addEventListener('click',e=>{const w=e.target.closest('[data-new]');
   if(w&&e.target.id!=='homeIn'){const k=w.dataset.new;if(draft){e.preventDefault();return ask('You have an unfinished recipe. Start a new one instead?','Keep the unfinished one','Start new',()=>{drop();draw();startNew(k)})}if(k!=='photo')startNew(k);return}
   const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+  if(s.slide)return slide(+s.slide);
   if('go' in s){if(s.go==='add'){job=null;words='';wordsCard=null;problem='';if(draft)return ask('You have an unfinished recipe. Start a new one instead?','Keep the unfinished one','Start new',()=>{drop();go('add')})}go(s.go)}
   else if('cat' in s){cat=s.cat;drawList()}else if('job' in s){job=s.job;words='';wordsCard=null;problem='';drawAdd();app.querySelector('.in')?.focus()}
   else if('times' in s){times=+s.times;drawRecipe(shown)}else if(s.act)acts[s.act](b)});
@@ -378,10 +421,11 @@ document.addEventListener('input',e=>{const t=e.target,s=t.dataset;if(!draft||ro
 document.addEventListener('change',async e=>{const t=e.target;
   if(t.dataset.tick)return t.checked?ticked.add(+t.dataset.tick):ticked.delete(+t.dataset.tick);
   const f=t.files?.[0];if(!f)return;
-  if(t.id==='backIn'){t.value='';bringIn(f)}else if(t.id==='homeIn'){job=null;problem='';go('add');await fromPhoto(f);t.value=''}else if(t.id==='cardIn')fromPhoto(f);else if(t.id==='dishIn')try{dish=await shrink(f);preview()}catch{toast("That picture didn't open. Try another one.")}});
+  if(t.id==='famIn'){const L=[...t.files];t.value='';addFamily(L)}else if(t.id==='backIn'){t.value='';bringIn(f)}else if(t.id==='homeIn'){job=null;problem='';go('add');await fromPhoto(f);t.value=''}else if(t.id==='cardIn')fromPhoto(f);else if(t.id==='dishIn')try{dish=await shrink(f);preview()}catch{toast("That picture didn't open. Try another one.")}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='readF')saveReader();if(e.target.id==='editF')save();if(e.target.id==='linkF')fromLink($('url').value.trim());if(e.target.id==='wordsF')fromWords($('words').value)});
 addEventListener('hashchange',()=>{draw();scrollTo(0,0)});
 
+drawStrip();addEventListener('resize',arrows);
 const hot=window.claude?.hot,start=d=>{if(d?.draft)draft=d.draft;draw()};
 hot?.snapshot?.(()=>({draft}));hot?.ready?hot.ready(start):start(hot?.data);
 const refresh=()=>{const r=route();if(!r)drawHome();else if(r.startsWith('r-'))draw()};
